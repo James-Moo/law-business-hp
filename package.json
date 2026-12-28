@@ -1,0 +1,1 @@
+{"name":"kalbm-homepage","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"marked":"^15.0.0","yaml":"^2.6.0"}}

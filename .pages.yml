@@ -1,0 +1,86 @@
+media:
+  - name: files
+    label: 첨부파일
+    input: static/files
+    output: /files
+settings:
+  content:
+    merge: true
+content:
+  - name: notices
+    label: 공지사항
+    type: collection
+    path: content/notices
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date, title]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 게시일, type: date, required: true}
+      - name: category
+        label: 분류
+        type: select
+        required: true
+        options: {values: [공지, 소식, 행사]}
+      - {name: body, label: 내용, type: rich-text}
+  - name: resources
+    label: 자료실
+    type: file
+    path: content/resources.json
+    list: true
+    fields:
+      - name: category
+        label: 분류
+        type: select
+        required: true
+        options: {values: [규정, 서식, 자료]}
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 등록일, type: date}
+      - {name: file, label: 파일, type: file, description: 비워 두면 준비 중으로 표시됩니다}
+  - name: conferences
+    label: 학술대회
+    type: file
+    path: content/conferences.json
+    list: true
+    fields:
+      - {name: title, label: 행사명, type: string, required: true}
+      - {name: date, label: 일시, type: date}
+      - {name: place, label: 장소, type: string}
+      - {name: summary, label: 소개, type: text}
+      - {name: file, label: 자료집, type: file}
+  - name: papers
+    label: 학술지 논문
+    type: file
+    path: content/papers.json
+    list: true
+    fields:
+      - {name: issue, label: 권호, type: string, required: true}
+      - {name: title, label: 논문 제목, type: string, required: true}
+      - {name: authors, label: 저자, type: string, required: true}
+      - {name: pages, label: 쪽, type: string}
+      - {name: file, label: 원문 파일, type: file}
+  - name: officers
+    label: 임원진
+    type: file
+    path: content/officers.json
+    list: true
+    fields:
+      - {name: role, label: 직위, type: string, required: true}
+      - {name: name, label: 성명, type: string, description: 비워 두면 ○○○으로 표시됩니다}
+      - {name: affiliation, label: 소속, type: string}
+      - {name: position, label: 직급, type: string}
+  - name: site
+    label: 기본 정보
+    type: file
+    path: content/site.json
+    fields:
+      - {name: draft, label: 검토용 표시, type: boolean}
+      - {name: domain, label: 도메인, type: string}
+      - {name: office, label: 사무소, type: string}
+      - {name: email, label: 학회 이메일, type: string}
+      - {name: joinFormUrl, label: 입회신청 폼 주소, type: string}
+      - {name: charterDate, label: 정관 제정일, type: string}
