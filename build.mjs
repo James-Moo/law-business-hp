@@ -24,7 +24,8 @@ const notices = fs.readdirSync(path.join(root, 'content/notices')).filter(f => f
 // 창립 전에 만들면 날짜에 '예정'을 붙인다
 const founded = new Date() >= new Date('2027-03-01T00:00:00+09:00');
 const tbd = t => `<span class="tbd">${t}</span>`;
-const file = (f, label) => f ? `<a href="${esc(String(f).replace(/^\//, ''))}" download>${label}</a>` : '';
+const file = (f, label, name) => f ? `<a href="${esc(String(f).replace(/^\//, ''))}" download${name ? `="${esc(name + path.extname(f))}"` : ''}>${label}</a>` : '';
+const doc = (title, label) => { const x = resources.find(r => r.title === title); return x ? file(x.file, label, title) : ''; };
 
 const nav = [['about.html', '학회소개'], ['journal.html', '학술지'], ['conference.html', '학술대회'], ['membership.html', '회원안내'], ['notices.html', '공지사항'], ['resources.html', '자료실']];
 const aboutTabs = [['about.html', '인사말'], ['purpose.html', '설립목적과 연혁'], ['organization.html', '조직과 임원'], ['charter.html', '정관']];
@@ -75,7 +76,7 @@ for (const l of charter) {
   } else body += `<p${/^(\d+\.|-)/.test(l) ? ' class="i"' : ''}>${esc(l)}</p>`;
 }
 close();
-page('charter.html', 'about.html', '정관', `<p>제정${founded ? '' : ' 예정'} ${esc(site.charterDate)}</p><nav class="toc" aria-label="정관 목차">${toc.join('')}</nav>${body}`, { tabs: true });
+page('charter.html', 'about.html', '정관', `<p>제정${founded ? '' : ' 예정'} ${esc(site.charterDate)}</p><p>${doc('한국법경영학회 정관', '정관 한글 파일(hwpx) 내려받기')}</p><nav class="toc" aria-label="정관 목차">${toc.join('')}</nav>${body}`, { tabs: true });
 
 page('journal.html', 'journal.html', '학술지 「법경영연구」', `<section><h2>학술지 소개</h2><p>「법경영연구」는 법학, 경영학, 금융학, 보험학을 아우르는 연구 성과를 싣는 한국법경영학회의 학술지입니다.</p><table><tbody>
 <tr><th scope="row">발간 주기</th><td>연 1회</td></tr><tr><th scope="row">창간호</th><td>준비 중</td></tr><tr><th scope="row">ISSN</th><td>창간호 발간과 함께 국립중앙도서관에 신청 예정</td></tr></tbody></table></section>
@@ -88,12 +89,12 @@ page('conference.html', 'conference.html', '학술대회', `${conferences.map(c 
 const quals = charter.slice(charter.findIndex(l => l.startsWith('제6조')) + 1).slice(0, 6).map(l => l.replace(/^\d+\. /, ''));
 page('membership.html', 'membership.html', '회원안내', `<section><h2>회원 종류와 회비</h2><div class="scroll"><table><thead><tr><th scope="col">구분</th><th scope="col">연회비</th><th scope="col">권리</th></tr></thead><tbody><tr><th scope="row">개인회원</th><td>20만 원</td><td>의결권, 선거권, 피선거권</td></tr><tr><th scope="row">단체회원</th><td>100만 원</td><td>의결권, 선거권 (1인의 회원으로 봄)</td></tr></tbody></table></div></section>
 <section><h2>가입 자격</h2><h3>개인회원</h3><p>다음 가운데 하나에 해당하면 가입할 수 있습니다.</p><ol class="steps">${quals.map(q => `<li>${esc(q)}</li>`).join('')}</ol><h3>단체회원</h3><p>법학, 경영, 금융 또는 보험과 관련되는 사업을 목적으로 하는 단체</p></section>
-<section><h2>가입 절차</h2><ol class="steps"><li>입회신청서 제출</li><li>이사회 입회 승인</li><li>입회비 납부</li></ol><p style="margin-top:28px">${site.joinFormUrl ? `<a class="btn" href="${esc(site.joinFormUrl)}">입회 신청하기</a>` : '온라인 입회 신청은 준비 중입니다. 접수를 시작하면 공지사항에 안내합니다.'}</p></section>`);
+<section><h2>가입 절차</h2><ol class="steps"><li>입회신청서 제출</li><li>이사회 입회 승인</li><li>입회비 납부</li></ol><p style="margin-top:28px">${site.joinFormUrl ? `<a class="btn" href="${esc(site.joinFormUrl)}">입회 신청하기</a>` : `${doc('한국법경영학회 입회신청서', '입회신청서 한글 파일(hwpx)') || '입회신청서 파일'}을 내려받아 작성한 뒤 <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>로 보내 주십시오.`}</p></section>`);
 
 page('notices.html', 'notices.html', '공지사항', noticeList(notices));
 for (const p of notices) page(p.page, 'notices.html', p.title, `${marked.parse(p.body).replace(/(src|href)="\/files\//g, '$1="files/')}<p class="back"><a href="notices.html">공지사항 목록으로</a></p>`, { meta: `<p class="post-meta">${esc(p.category)}, ${day(p.date)}</p>` });
 
-page('resources.html', 'resources.html', '자료실', `<ul class="list">${resources.map(r => `<li><div class="row"><span class="cat">${esc(r.category)}</span><span>${esc(r.title)}</span><span class="state">${r.file ? file(r.file, '내려받기') : '준비 중'}</span></div></li>`).join('')}</ul><p style="margin-top:24px">정관 전문은 <a href="charter.html">정관</a> 페이지에서 바로 읽을 수 있습니다.</p>`);
+page('resources.html', 'resources.html', '자료실', `<ul class="list">${resources.map(r => `<li><div class="row"><span class="cat">${esc(r.category)}</span><span>${esc(r.title)}</span><span class="state">${r.file ? file(r.file, '내려받기', r.title) : '준비 중'}</span></div></li>`).join('')}</ul><p style="margin-top:24px">정관 전문은 <a href="charter.html">정관</a> 페이지에서 바로 읽을 수 있습니다.</p>`);
 
 const secretary = officers.find(o => o.role === '사무국장');
 const contact = [site.phone && `<a href="tel:${esc(site.phone)}">${esc(site.phone)}</a>`, site.email && `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`].filter(Boolean).join(', ');
