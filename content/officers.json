@@ -7,19 +7,27 @@
   },
   {
     "role": "부회장",
-    "name": "○○○"
+    "name": "이창대",
+    "affiliation": "국립목포대학교 경영학부",
+    "position": "교수"
   },
   {
     "role": "총무이사",
-    "name": "○○○"
+    "name": "윤선웅",
+    "affiliation": "국립목포대학교 경영학부",
+    "position": "비전임교수"
   },
   {
     "role": "편집이사",
-    "name": "○○○"
+    "name": "이황주",
+    "affiliation": "국립목포대학교 경영학부",
+    "position": "비전임교수"
   },
   {
     "role": "재무이사",
-    "name": "○○○"
+    "name": "송도엽",
+    "affiliation": "국립목포대학교 경영학부",
+    "position": "비전임교수"
   },
   {
     "role": "대외협력이사",
@@ -29,28 +37,38 @@
   },
   {
     "role": "감사",
-    "name": "○○○"
+    "name": "최완수",
+    "affiliation": "국립목포대학교 경영학부",
+    "position": "비전임교수"
   },
   {
     "role": "감사",
-    "name": "○○○"
+    "name": "박용",
+    "affiliation": "국립목포대학교 경영학부",
+    "position": "비전임교수"
   },
   {
     "role": "편집위원장",
-    "name": "○○○"
+    "name": "○○○",
+    "affiliation": "",
+    "position": ""
   },
   {
     "role": "학술위원장",
-    "name": "○○○"
+    "name": "고두갑",
+    "affiliation": "국립목포대학교 경제무역학부",
+    "position": "교수"
   },
   {
     "role": "연구윤리위원장",
-    "name": "○○○"
+    "name": "○○○",
+    "affiliation": "",
+    "position": ""
   },
   {
     "role": "사무국장",
     "name": "전진무",
-    "affiliation": "국립목포대학교 경영학부",
-    "position": "박사과정"
+    "affiliation": "국립목포대학교 입학관리과",
+    "position": ""
   }
 ]

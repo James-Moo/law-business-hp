@@ -53,6 +53,7 @@ h3{font-size:17px;margin:32px 0 8px}
 .body>section+section{margin-top:56px}
 .body p{margin:0 0 1.15em;max-width:44em}
 .letter{font:400 18px/2.05 var(--serif)}
+.greet{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:52px;align-items:start}.greet img{order:1;width:100%;height:auto;border-radius:3px}
 .sign{margin-top:40px;font:600 18px/1.8 var(--serif)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;border-top:2px solid var(--navy);font-size:15.5px}
@@ -105,4 +106,5 @@ nav.main{display:none}
 th,td{padding:12px 8px}tbody th{width:auto}.scroll tbody th,.scroll td:nth-child(2){white-space:nowrap}
 .list a,.list .row{grid-template-columns:44px 1fr;gap:4px 12px}.list time,.list .state{grid-column:2}
 .letter{font-size:17px}
+.greet{grid-template-columns:minmax(0,1fr);gap:28px}.greet img{order:0;width:180px}
 }

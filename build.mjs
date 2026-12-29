@@ -49,7 +49,7 @@ ${next ? `<div><dt><a href="conference.html">${esc(next.title)}</a></dt><dd>${ne
 <div><dt><a href="journal.html">학술지 「법경영연구」</a></dt><dd>${papers.length ? `논문 ${papers.length}편 수록` : '창간호를 준비하고 있습니다'}</dd></div></dl></section></div>`
 });
 
-page('about.html', 'about.html', '인사말', `<section><div class="letter">${marked.parse(read('content/greeting.md'))}</div><p class="sign">한국법경영학회 회장 이성남</p></section>`, { tabs: true });
+page('about.html', 'about.html', '인사말', `<section class="greet"><img src="images/president.jpg" width="354" height="468" alt="이성남 회장"><div><div class="letter">${marked.parse(read('content/greeting.md'))}</div><p class="sign">한국법경영학회 회장 이성남</p></div></section>`, { tabs: true });
 
 const charter = read('content/charter.txt').trim().split('\n');
 const works = charter.slice(charter.findIndex(l => l.startsWith('제4조')) + 1).slice(0, 9).map(l => l.replace(/^\d+\. /, ''));
@@ -129,6 +129,7 @@ document.querySelectorAll('header li a').forEach(a=>a.getAttribute('href')==='#'
 document.querySelector('.menu').open=false;el?el.scrollIntoView():scrollTo(0,0)}
 addEventListener('hashchange',go);go()</script>`;
   const html = layout('', '', main, { style: `<style>${read('src/style.css').replace('images/hero.svg', 'data:image/svg+xml;base64,' + Buffer.from(read('static/images/hero.svg')).toString('base64'))}</style>`, script })
+    .replace('src="images/president.jpg"', () => 'src="data:image/jpeg;base64,' + fs.readFileSync(path.join(root, 'static/images/president.jpg')).toString('base64') + '"')
     .replace(/href="([^"#:]+\.html)"/g, (m, f) => names.has(f) ? `href="#${f}"` : m);
   fs.writeFileSync(path.join(root, '홈페이지_미리보기.html'), html);
 }
