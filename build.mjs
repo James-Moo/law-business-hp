@@ -95,7 +95,8 @@ for (const p of notices) page(p.page, 'notices.html', p.title, `${marked.parse(p
 
 page('resources.html', 'resources.html', '자료실', `<ul class="list">${resources.map(r => `<li><div class="row"><span class="cat">${esc(r.category)}</span><span>${esc(r.title)}</span><span class="state">${r.file ? file(r.file, '내려받기') : '준비 중'}</span></div></li>`).join('')}</ul><p style="margin-top:24px">정관 전문은 <a href="charter.html">정관</a> 페이지에서 바로 읽을 수 있습니다.</p>`);
 
-const secretary = officers.find(o => o.role === '사무국장')?.name;
+const secretary = officers.find(o => o.role === '사무국장');
+const contact = [site.phone && `<a href="tel:${esc(site.phone)}">${esc(site.phone)}</a>`, site.email && `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`].filter(Boolean).join(', ');
 const layout = (title, menu, main, { name = '', style, script = '' }) => `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title ? esc(title) + ' | ' : ''}${esc(site.name)}</title>
@@ -109,7 +110,7 @@ ${site.draft ? '<div class="draft"><div class="wrap">검토용 시안입니다.<
 <nav class="main" aria-label="주 메뉴"><ul>${links(nav, menu).map(a => `<li>${a}</li>`).join('')}</ul></nav>
 <details class="menu"><summary>메뉴</summary><ul>${links(nav, menu).map(a => `<li>${a}</li>`).join('')}</ul></details></div></header>
 <main id="main">${main}</main>
-<footer><div class="wrap"><b>${esc(site.name)}</b><p>사무소: ${esc(site.office)}</p><p>${secretary ? `사무국장: ${esc(secretary)}<br>` : ''}문의: ${site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : '학회 이메일 준비 중'}</p></div></footer>${script}</body></html>`;
+<footer><div class="wrap"><b>${esc(site.name)}</b><p>사무소: ${esc(site.office)}</p><p>${secretary ? `사무국장: ${esc([secretary.affiliation, secretary.name].filter(Boolean).join(' '))}<br>` : ''}문의: ${contact || '준비 중'}</p></div></footer>${script}</body></html>`;
 
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });

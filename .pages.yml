@@ -81,6 +81,7 @@ content:
       - {name: draft, label: 검토용 표시, type: boolean}
       - {name: domain, label: 도메인, type: string}
       - {name: office, label: 사무소, type: string}
+      - {name: phone, label: 문의 전화, type: string}
       - {name: email, label: 학회 이메일, type: string}
       - {name: joinFormUrl, label: 입회신청 폼 주소, type: string}
       - {name: charterDate, label: 정관 제정일, type: string}
