@@ -25,7 +25,7 @@ content:
         label: 분류
         type: select
         required: true
-        options: {values: [공지, 소식, 행사]}
+        options: {values: [공지, 소식, 행사, 외부 소식, 회원동정]}
       - {name: body, label: 내용, type: rich-text}
   - name: resources
     label: 자료실

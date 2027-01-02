@@ -38,13 +38,26 @@ const page = (name, menu, title, body, { tabs, meta = '' } = {}) => pages.push({
 });
 const noticeList = items => `<ul class="list">${items.map(n => `<li><a href="${n.page}"><span class="cat">${esc(n.category)}</span><span>${esc(n.title)}</span><time>${day(n.date)}</time></a></li>`).join('')}</ul>`;
 const next = conferences[0];
+// 소식 묶음: 분류가 '외부 소식', '회원동정'이 아니면 모두 학회 소식이다
+const mail = site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>로 ` : '사무국으로 ';
+const groups = [['학회 소식', '등록된 학회 소식이 없습니다.'], ['외부 소식', '채용, 공모, 다른 학회의 행사 소식을 싣습니다.'], ['회원동정', `회원의 출간, 수상, 임용 소식을 싣습니다. ${mail}알려 주십시오.`]]
+  .map(([name, empty], i) => ({ name, empty, items: notices.filter(n => i ? n.category === name : !['외부 소식', '회원동정'].includes(n.category)) }));
+const groupList = (g, max) => g.items.length ? noticeList(g.items.slice(0, max)) : `<p class="none">${g.empty}</p>`;
+const quick = [
+  [doc('한국법경영학회 입회신청서', '입회신청서') || '<a href="membership.html">입회신청서</a>', '한글 파일 내려받기'],
+  ['<a href="journal.html">논문투고</a>', '투고와 심사 안내'],
+  ['<a href="conference.html">학술대회</a>', '일정과 발표 신청'],
+  ['<a href="resources.html">정관·서식</a>', '자료실에서 내려받기']];
 
 pages.push({
   name: 'index.html', menu: '', title: '', html: `<div class="hero"><div class="wrap">
 <h1>법학, 경영학, 금융학 및 보험학의 학제간 융합 연구를 촉진하고, 관련 분야의 학문 발전 및 실무 향상에 기여함을 목적으로 한다.</h1>
 <p>한국법경영학회 정관 제2조</p>
 <div class="go"><a class="btn" href="membership.html">회원 가입 안내</a><a class="btn line" href="about.html">학회소개</a></div></div></div>
-<div class="wrap home"><section><div class="more"><h2>공지사항</h2><a href="notices.html">전체 보기</a></div>${noticeList(notices.slice(0, 5))}</section>
+<nav class="quick" aria-label="빠른 메뉴"><ul class="wrap">${quick.map(([a, t]) => `<li>${a}<span>${t}</span></li>`).join('')}</ul></nav>
+<div class="wrap home"><section class="news"><div class="more"><h2>소식</h2><a href="notices.html">전체 보기</a></div>
+${groups.map((g, i) => `<input type="radio" name="news" id="news-${i}"${i ? '' : ' checked'}><label for="news-${i}">${g.name}</label>`).join('')}
+${groups.map(g => `<div class="panel">${groupList(g, 5)}</div>`).join('')}</section>
 <section class="side"><h2>학술활동</h2><dl>
 ${next ? `<div><dt><a href="conference.html">${esc(next.title)}</a></dt><dd>${next.date ? day(next.date) + ' ' + esc(next.place) : '일정 미정'}</dd></div>` : ''}
 <div><dt><a href="journal.html">학술지 「법경영연구」</a></dt><dd>${papers.length ? `논문 ${papers.length}편 수록` : '창간호를 준비하고 있습니다'}</dd></div></dl></section></div>`
@@ -91,7 +104,7 @@ page('membership.html', 'membership.html', '회원안내', `<section><h2>회원 
 <section><h2>가입 자격</h2><h3>개인회원</h3><p>다음 가운데 하나에 해당하면 가입할 수 있습니다.</p><ol class="steps">${quals.map(q => `<li>${esc(q)}</li>`).join('')}</ol><h3>단체회원</h3><p>법학, 경영, 금융 또는 보험과 관련되는 사업을 목적으로 하는 단체</p></section>
 <section><h2>가입 절차</h2><ol class="steps"><li>입회신청서 제출</li><li>이사회 입회 승인</li><li>입회비 납부</li></ol><p style="margin-top:28px">${site.joinFormUrl ? `<a class="btn" href="${esc(site.joinFormUrl)}">입회 신청하기</a>` : `${doc('한국법경영학회 입회신청서', '입회신청서 한글 파일(hwpx)') || '입회신청서 파일'}을 내려받아 작성한 뒤 <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>로 보내 주십시오.`}</p></section>`);
 
-page('notices.html', 'notices.html', '공지사항', noticeList(notices));
+page('notices.html', 'notices.html', '공지사항', groups.map(g => `<section><h2>${g.name}</h2>${groupList(g)}</section>`).join(''));
 for (const p of notices) page(p.page, 'notices.html', p.title, `${marked.parse(p.body).replace(/(src|href)="\/files\//g, '$1="files/')}<p class="back"><a href="notices.html">공지사항 목록으로</a></p>`, { meta: `<p class="post-meta">${esc(p.category)}, ${day(p.date)}</p>` });
 
 page('resources.html', 'resources.html', '자료실', `<ul class="list">${resources.map(r => `<li><div class="row"><span class="cat">${esc(r.category)}</span><span>${esc(r.title)}</span><span class="state">${r.file ? file(r.file, '내려받기', r.title) : '준비 중'}</span></div></li>`).join('')}</ul><p style="margin-top:24px">정관 전문은 <a href="charter.html">정관</a> 페이지에서 바로 읽을 수 있습니다.</p>`);
